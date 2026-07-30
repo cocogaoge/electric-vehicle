@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.idea/
+.vscode/
+logs/
+slprj/
+*.slxc
+*.autosave
+runs_td3/checkpoints/
+python/**/runs_td3/checkpoints/
+python/**/runs_td3/tb_runs/
+python/**/runs_td3/eval_logs/
+python/**/runs_td3/metrics/

@@ -1,0 +1,14 @@
+slprj/
+**/slprj/
+*.slxc
+*.slx.autosave
+*_grt_rtw/
+*_ert_rtw/
+codegen/
+*.autosave
+*.asv
+*.m~
+*.mex*
+*.log
+*.tmp
+out.mat
