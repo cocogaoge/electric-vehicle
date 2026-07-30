@@ -13,6 +13,12 @@
     └── rl_and_battery_penn/          # 电池 PENN + RL 热管理/能耗控制
 ```
 
+各模块的运行入口、数据边界和资产保留策略见：
+
+- `matlab/vehicle_thermal_management/README.md`
+- `python/powertrain_penn/README.md`
+- `python/rl_and_battery_penn/README.md`
+
 ## 三个源仓库的对应关系
 
 | 源仓库 | 合并后位置 | 主要内容 |
@@ -211,7 +217,7 @@ python train_build_nn.py
 python test2.py
 ```
 
-注意：部分脚本中存在作者机器上的绝对路径，例如 `/home/work/...` 或 `D:\...`。迁移到本地运行前，需要将这些路径改为当前合并目录下的相对路径。
+注意：部分历史脚本中存在硬编码绝对路径。迁移到本地或服务器运行前，需要将这些路径改为当前合并目录下的相对路径或配置项。
 
 ### TD3 强化学习训练
 
