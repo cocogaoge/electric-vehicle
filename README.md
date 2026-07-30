@@ -21,7 +21,7 @@
 | `liuhuimin5/powertrain_penn` | `python/powertrain_penn` | 动力总成 PENN/PINN，电机效率、功率、发热、冷却出口温度修正 |
 | `taozhenyi/rl_and_battery_penn` | `python/rl_and_battery_penn` | 电池 PENN、整车热管理 Gym 环境、TD3 强化学习训练与测试 |
 
-合并时保留原始代码相对目录，排除了 `.git`、IDE 配置和 Python 缓存文件。没有改写核心算法和内部 import，因此原脚本仍应在各自子目录下运行。
+合并时保留原始代码相对目录，排除了 `.git`、IDE 配置、Python 缓存文件，以及批量训练数据、训练日志、评估图片、历史模型 checkpoint 等运行产物。没有改写核心算法和内部 import，因此原脚本仍应在各自子目录下运行。
 
 ## 总体架构
 
@@ -88,11 +88,11 @@ outHeating = run_heating(10);
 核心文件：
 
 - `powertrain.py`：动力总成一步状态更新，包含 TensorFlow 版 `powertrain_step` 和 NumPy 版 `powertrain_step_np`。
-- `DL_main_*.py`：不同版本的 PENN 训练脚本。
+- `DL_main_11.py`：当前保留的动力总成 PENN 训练脚本版本。
 - `Test_powertrain.py`：单个 PENN 模型测试。
 - `Test_powertrain_all.py`：多个 PENN 模型批量测试。
 - `read_data.py`、`read_eta_map_rpm.py`：训练数据与效率 map 读取。
-- `Train_NN_model/`：MLP、LSTM、GRU、Transformer、PINN 等纯 NN/PINN 对比实验。
+- `Train_NN_model/`：MLP、LSTM、GRU、Transformer、PINN 等纯 NN/PINN 对比实验脚本；历史训练输出目录已移出 Git。
 
 `powertrain_step` 的主要输入包括：
 
@@ -249,6 +249,15 @@ python train.py
 - `powertrain_penn` 与 `rl_and_battery_penn` 都有动力学/电机/热模型实现，目前存在功能重叠，尚未做 API 级去重。
 - `rl_and_battery_penn/RL/train.py` 默认使用高并发和 CUDA，普通本地机器需要降低并行数并改为 CPU。
 - MATLAB 模型需要 MATLAB R2024b、Simulink、Simscape、Simscape Fluids。
+
+## 仓库清理与资产保留策略
+
+本仓库当前只保留“代码 + 必要 map/配置 + 默认可用模型”。被删除的内容主要是可再生成或不适合进入代码仓库的运行资产：
+
+- 批量训练/测试样本：`Train_data/*_win_*`、`Test_data/`、`taotrain/`。理由是体积大、与脚本解耦，建议放对象存储或数据集管理系统。
+- 历史实验输出：`results*`、`plot_results/`、`figs/`、`NN_Result*`、`Model_loss/`、RL 评估图片和测试 Excel。理由是由训练/测试脚本生成，不应作为源代码长期维护。
+- 旧版训练入口：`DL_main_1.py` 到 `DL_main_10.py`、`build_nn.py` 到 `build_nn3.py`、若干早期 RL train/env 变体。理由是与当前主入口重复，容易造成入口混乱。
+- 多版本模型 checkpoint：仅保留 `python/powertrain_penn/NNmodel/physics_informed_powertrain_model_6.keras` 和 `python/rl_and_battery_penn/all_physics_informed_battery_model_sequential12.keras` 作为默认模型，其余历史 `.keras`、`.pth`、`.pkl` 不进入 Git。
 
 ## 后续重构建议
 

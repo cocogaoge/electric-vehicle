@@ -1,5 +1,5 @@
-.DS_Store
-__pycache__/
+**/.DS_Store
+**/__pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .idea/
@@ -8,8 +8,21 @@ logs/
 slprj/
 *.slxc
 *.autosave
-runs_td3/checkpoints/
-python/**/runs_td3/checkpoints/
-python/**/runs_td3/tb_runs/
-python/**/runs_td3/eval_logs/
-python/**/runs_td3/metrics/
+
+# Generated training outputs and local experiments
+python/**/runs_td3/
+python/**/results*/
+python/**/plot_results/
+python/**/NN_Result*/
+python/**/Model_loss/
+python/**/figs/
+python/**/taotrain/
+python/**/Test_data/
+python/**/Test_data_best_perfomence/
+python/**/Train_data/*_win_*/
+
+# Large generated checkpoints; keep only curated default models in Git.
+*.pkl
+*.pth
+*.pt
+*.ckpt
