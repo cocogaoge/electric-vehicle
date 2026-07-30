@@ -1,62 +1,83 @@
 # Vehicle Thermal Management Simulink Models
 
-本模块提供车辆热管理系统的 MATLAB/Simulink 高保真模型，用于制冷、制热工况下的系统仿真、PENN 代理模型校验，以及控制策略开发前的数据基准构建。
+This module contains MATLAB/Simulink reference models for electric-vehicle thermal management. The models are intended to support high-fidelity cooling/heating simulation, Python surrogate-model validation, and thermal-control research.
 
-## Scope
+## Overview
 
-本目录包含两套整车热管理模型：
+The module provides two system-level thermal-management models:
 
-- `ElectricVehicleThermalManagement_XM_cooling.slx`：制冷工况模型。
-- `ElectricVehicleThermalManagement_XM_heating.slx`：制热工况模型。
+- `ElectricVehicleThermalManagement_XM_cooling.slx`: cooling scenario model.
+- `ElectricVehicleThermalManagement_XM_heating.slx`: heating scenario model.
 
-模型覆盖压缩机、冷凝/蒸发换热、Chiller、电池热管理、乘员舱热负荷以及车速场景输入。当前仓库保留模型运行所需的脚本、参数、场景数据和验证摘要，不保留自动生成缓存、代码生成目录或大体积原始仿真输出。
+The models cover compressor behavior, heat exchangers, chiller, cabin thermal load, battery thermal management, and vehicle-speed scenario inputs.
+
+## Directory Layout
+
+```text
+.
+├── ElectricVehicleThermalManagement_XM_cooling.slx
+├── ElectricVehicleThermalManagement_XM_heating.slx
+├── ElectricVehicleThermalManagementParameters.m
+├── ElectricVehicleThermalManagementScenario.m
+├── ElectricVehicleThermalManagementVehicleSpeed.mat
+├── evtm_setup.m
+├── run_cooling.m
+├── run_heating.m
+├── verify_models.m
+├── DATA_AND_RESULTS.md
+├── VALIDATION.md
+├── NOTICE.md
+└── results/
+```
 
 ## Requirements
 
-- MATLAB R2024b Update 6 或兼容版本
+- MATLAB R2024b Update 6 or compatible version
 - Simulink
 - Simscape
 - Simscape Fluids
 
+Using the Simulink models requires valid licenses for the required MathWorks products.
+
 ## Key Files
 
-| File | Purpose |
+| File | Description |
 | --- | --- |
-| `evtm_setup.m` | 检查依赖、校验关键文件、添加 MATLAB 路径 |
-| `run_cooling.m` | 制冷模型推荐运行入口 |
-| `run_heating.m` | 制热模型推荐运行入口 |
-| `verify_models.m` | 对制冷/制热模型执行短时冒烟验证 |
-| `ElectricVehicleThermalManagementParameters.m` | 两套模型共享的部件参数与初始状态 |
-| `ElectricVehicleThermalManagementScenario.m` | 可选场景切换脚本，调用后会覆盖模型内部分工况设置 |
-| `ElectricVehicleThermalManagementVehicleSpeed.mat` | Signal Editor 车速场景数据 |
-| `DATA_AND_RESULTS.md` | 数据来源、字段定义和结果保存说明 |
-| `VALIDATION.md` | 已执行验证记录 |
-| `results/热管理模型验证_中文表头.xlsx` | 实验/仿真对比数据和制热 COP 汇总 |
+| `evtm_setup.m` | Checks dependencies, validates required files, and configures the MATLAB path |
+| `run_cooling.m` | Recommended cooling-model simulation entry point |
+| `run_heating.m` | Recommended heating-model simulation entry point |
+| `verify_models.m` | Short smoke-test validation for both models |
+| `ElectricVehicleThermalManagementParameters.m` | Shared component parameters and initial conditions |
+| `ElectricVehicleThermalManagementScenario.m` | Optional scenario switcher that may overwrite model scenario settings |
+| `ElectricVehicleThermalManagementVehicleSpeed.mat` | Signal Editor vehicle-speed scenario data |
+| `DATA_AND_RESULTS.md` | Data lineage, field definitions, and output description |
+| `VALIDATION.md` | Validation records and known warnings |
+| `results/热管理模型验证_中文表头.xlsx` | Experiment/simulation comparison data and heating COP summary |
 
 ## Quick Start
 
-在 MATLAB 中切换到本目录后运行：
+Open MATLAB, switch to this directory, and run:
 
 ```matlab
 evtm_setup
 verify_models(1)
 ```
 
-运行完整模型：
+Run the saved full-duration scenarios:
 
 ```matlab
 outCooling = run_cooling();
 outHeating = run_heating();
 ```
 
-指定短时仿真时长：
+Run short simulations:
 
 ```matlab
 outCooling = run_cooling(10);
 outHeating = run_heating(10);
 ```
 
-打开 Simulink 模型：
+Open the models:
 
 ```matlab
 open_system('ElectricVehicleThermalManagement_XM_cooling')
@@ -65,7 +86,7 @@ open_system('ElectricVehicleThermalManagement_XM_heating')
 
 ## Outputs
 
-`run_cooling` 和 `run_heating` 返回 `Simulink.SimulationOutput` 对象。常用查看方式：
+`run_cooling` and `run_heating` return `Simulink.SimulationOutput` objects. Example inspection:
 
 ```matlab
 outCooling.who
@@ -74,7 +95,7 @@ outCooling.Q_OHX.Data
 outHeating.Power_comp.Data
 ```
 
-如需落盘保存，请显式写入 `results/`：
+To save simulation outputs explicitly:
 
 ```matlab
 projectDir = evtm_setup();
@@ -87,14 +108,40 @@ save(fullfile(resultsDir, 'cooling_result.mat'), 'outCooling', '-v7.3');
 save(fullfile(resultsDir, 'heating_result.mat'), 'outHeating', '-v7.3');
 ```
 
+Generated `.mat` simulation outputs are not committed by default.
+
 ## Validated Scenarios
 
-- Cooling：环境温度 55 degC，AC 开，模型保存终止时间 3600 s。
-- Heating：环境温度 -10 degC，AC 关，模型保存终止时间 1800 s。
-- 两个模型当前均使用 `ZeroSpeed` 场景，活动信号为 `speed`，单位 km/h。
+- Cooling: ambient temperature 55 degC, AC on, saved stop time 3600 s.
+- Heating: ambient temperature -10 degC, AC off, saved stop time 1800 s.
+- Both models currently use the `ZeroSpeed` scenario from `ElectricVehicleThermalManagementVehicleSpeed.mat`; the active signal is `speed` in km/h.
 
-## Notes
+## Data and Artifact Policy
 
-- `.slxc`、`.slx.autosave`、`slprj/`、代码生成目录和原始仿真 MAT 文件不纳入 Git。
-- 两套模型可能报告未匹配 Goto/From 标签警告；已有短时验证表明这些警告不阻断仿真。
-- 模型基于 MathWorks Electric Vehicle Thermal Management 示例改造。使用与再分发前请确认 MathWorks 产品许可，并阅读 `NOTICE.md`。
+Committed artifacts:
+
+- Source Simulink models and MATLAB scripts required for execution.
+- Shared vehicle-speed scenario `.mat` file.
+- Compact validation workbook under `results/`.
+- Documentation and validation notes.
+
+Excluded artifacts:
+
+- `slprj/`, `.slxc`, `.slx.autosave`, and generated code directories.
+- Large raw `Simulink.SimulationOutput` `.mat` files.
+- Local MATLAB caches and temporary files.
+
+## Known Limitations
+
+- The models may emit unmatched Goto/From tag warnings. Current validation indicates that these warnings do not block short simulation runs.
+- Scenario changes through `ElectricVehicleThermalManagementScenario.m` can overwrite saved model scenario settings.
+- The models are reference research assets and are not production vehicle-control software.
+
+## Copyright and License
+
+Unless otherwise noted, Xiaomi-authored MATLAB scripts and documentation are Copyright (c) 2026 Xiaomi Corporation and licensed under the MIT License.
+
+Data artifacts in this module are Copyright (c) 2026 Xiaomi Corporation and licensed under CC BY-NC 4.0 for non-commercial research use.
+
+The Simulink models include MathWorks-origin or MathWorks-derived content. Those assets retain their original third-party licensing constraints and are not relicensed by this repository. Use and redistribution require compliance with applicable MathWorks terms. See `NOTICE.md`.
+

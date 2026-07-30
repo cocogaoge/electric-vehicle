@@ -1,81 +1,121 @@
-# Powertrain PENN Module
+# Powertrain PENN
 
-本模块实现动力总成物理增强神经网络，用于在保留车辆纵向动力学、电机效率 map、阻力模型和冷却液能量守恒的基础上，通过神经网络修正效率、发热和冷却出口温度等关键量。
+Powertrain PENN is a physics-enhanced neural-network module for electric-vehicle powertrain modeling. It combines vehicle longitudinal dynamics, motor efficiency maps, resistance modeling, and coolant energy balance with neural-network correction terms.
 
-## Scope
+## Overview
 
-模块主要面向三个任务：
+The module supports:
 
-- 训练动力总成 PENN/PINN 模型。
-- 使用已训练模型评估电机效率、功率、发热和冷却液出口温度。
-- 为上层热管理控制环境提供轻量级动力总成代理模型。
+- Training a powertrain PENN/PINN model.
+- Evaluating motor efficiency, electrical/mechanical power, power loss, and coolant outlet temperature.
+- Providing a lightweight surrogate model for upper-layer thermal-control environments.
 
-当前仓库只保留代码、效率 map、文件清单和一个默认模型。批量训练样本、历史训练结果、loss 曲线、评估图片和多版本 checkpoint 已从 Git 中移除。
+Only source code, efficiency maps, file lists, and one default model artifact are committed. Large training samples, historical experiment outputs, loss curves, generated figures, and duplicate checkpoints are excluded.
 
-## Key Files
+## Directory Layout
 
-| File | Purpose |
-| --- | --- |
-| `powertrain.py` | 核心一步状态更新，包含 TensorFlow 和 NumPy 两套实现 |
-| `DL_main_11.py` | 当前保留的 PENN 训练入口 |
-| `Test_powertrain.py` | 默认模型单次评估入口 |
-| `Test_powertrain_all.py` | 多模型对比评估入口，适合扩展实验 |
-| `read_data.py` | 训练/验证数据读取与窗口化处理 |
-| `read_eta_map_rpm.py` | 电机效率 map 读取 |
-| `MAP/` | 前后电机驱动/制动效率 map |
-| `NNmodel/physics_informed_powertrain_model_6.keras` | 当前默认保留模型 |
-| `Train_NN_model/` | MLP、LSTM、GRU、Transformer、PINN 等对比实验脚本 |
-| `Train_data/*.txt` | 训练/验证文件清单；实际批量数据需从外部数据源补齐 |
+```text
+.
+├── powertrain.py
+├── DL_main_11.py
+├── Test_powertrain.py
+├── Test_powertrain_all.py
+├── read_data.py
+├── read_eta_map_rpm.py
+├── requirements.txt
+├── MAP/
+├── NNmodel/
+├── Train_data/
+└── Train_NN_model/
+```
 
-## Model Interface
+## Requirements
 
-`powertrain.py` 提供两类接口：
-
-- `powertrain_step`：TensorFlow 版本，适合训练和可微计算。
-- `powertrain_step_np`：NumPy 版本，适合快速验证和非训练环境调用。
-
-核心输入包括电池电压、车速、坡度、前后电机入口温度、冷却液流量、AGS 开度、目标车速、制动压力、前后电机扭矩和转速，以及神经网络输出的物理修正参数。
-
-核心输出包括车速、前后电机电功率、Pack 总功率、前后电机冷却液出口温度，以及前后电机扭矩和转速状态。
-
-## Quick Start
-
-建议在仓库根目录创建虚拟环境并安装统一依赖：
+Use the root dependency file when possible:
 
 ```bash
-cd /Users/xionganbin/output/xiaomi-penn-code-merge/merged
+cd /path/to/vehicle_power_control
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-python.txt
 ```
 
-运行默认模型测试：
+For module-specific dependency references, see `requirements.txt`.
+
+## Key Files
+
+| File | Description |
+| --- | --- |
+| `powertrain.py` | Core one-step state update with TensorFlow and NumPy implementations |
+| `DL_main_11.py` | Retained default PENN training entry point |
+| `Test_powertrain.py` | Default model evaluation entry point |
+| `Test_powertrain_all.py` | Multi-model comparison script |
+| `read_data.py` | Training/validation data loading and windowing utilities |
+| `read_eta_map_rpm.py` | Motor efficiency-map reader |
+| `MAP/` | Front/rear motor drive and brake efficiency maps |
+| `NNmodel/physics_informed_powertrain_model_6.keras` | Retained default model artifact |
+| `Train_NN_model/` | Baseline MLP, LSTM, GRU, Transformer, and PINN experiment scripts |
+| `Train_data/*.txt` | Train/validation file lists; bulk data must be supplied externally |
+
+## Model Interface
+
+`powertrain.py` provides:
+
+- `powertrain_step`: TensorFlow implementation for training and differentiable computation.
+- `powertrain_step_np`: NumPy implementation for quick validation and non-training workflows.
+
+Primary inputs include battery voltage, vehicle speed, road grade, front/rear motor inlet temperatures, coolant flow rate, AGS opening, target speed, brake pressure, motor torque, motor speed, and neural-network correction parameters.
+
+Primary outputs include updated vehicle speed, front/rear motor electrical power, pack power, front/rear motor coolant outlet temperature, motor torque states, and motor speed states.
+
+## Quick Start
+
+Evaluate the retained default model:
 
 ```bash
 cd python/powertrain_penn
 python Test_powertrain.py
 ```
 
-训练当前保留版本：
+Train the retained default script:
 
 ```bash
 python DL_main_11.py
 ```
 
-## Data and Artifact Policy
+Run multi-model comparison after adding additional compatible model artifacts:
 
-已从 Git 移除的内容包括：
+```bash
+python Test_powertrain_all.py
+```
 
-- `Train_data/*_win_*`：窗口化训练样本。
-- `Test_data/`、`Test_data_best_perfomence/`：测试样本和历史最佳结果样本。
-- `NNmodel/Model_loss/`：训练 loss 记录。
-- 多版本 `physics_informed_powertrain_model*.keras`：历史模型 checkpoint。
-- `DL_main_1.py` 到 `DL_main_10.py`：早期训练脚本变体。
+## Data and Model Artifacts
 
-如需复现实验，应从外部数据集管理系统或对象存储恢复训练/测试样本，再按 `Train_data/*.txt` 的文件清单修正路径。
+Committed artifacts:
 
-## Known Gaps
+- Motor efficiency maps under `MAP/`.
+- File lists under `Train_data/`.
+- Default model artifact `NNmodel/physics_informed_powertrain_model_6.keras`.
 
-- 部分脚本仍包含作者本机路径或依赖当前工作目录，正式工程化前应改为显式配置。
-- `Train_NN_model/` 是对比实验脚本集合，尚未整理为统一 CLI。
-- 当前模块尚未与 `rl_and_battery_penn/RL/thermalvehicle.py` 做 API 级整合。
+Excluded artifacts:
+
+- Windowed training data under `Train_data/*_win_*`.
+- Test datasets such as `Test_data/` and `Test_data_best_perfomence/`.
+- Loss-history files and generated figures.
+- Historical `physics_informed_powertrain_model*.keras` checkpoints.
+- Early training-script variants `DL_main_1.py` through `DL_main_10.py`.
+
+To reproduce training, restore external datasets and update the paths referenced by `Train_data/*.txt`.
+
+## Known Limitations
+
+- Some research scripts may still assume a specific working directory or use hard-coded paths.
+- `Train_NN_model/` is an experiment-script collection and has not yet been converted to a unified command-line interface.
+- The module is not yet integrated as a stable package-level API with `rl_and_battery_penn/RL/thermalvehicle.py`.
+
+## Copyright and License
+
+Unless otherwise noted, source code and documentation in this module are Copyright (c) 2026 Xiaomi Corporation and licensed under the MIT License.
+
+Efficiency maps, model artifacts, and data file lists are Copyright (c) 2026 Xiaomi Corporation and licensed under CC BY-NC 4.0 for non-commercial research use.
+
