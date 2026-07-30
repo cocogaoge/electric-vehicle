@@ -1,5 +1,7 @@
 # Vehicle Power Control
 
+[中文版本](README_zh-CN.md)
+
 Vehicle Power Control is a research codebase for electric-vehicle thermal management, powertrain physics-enhanced neural networks (PENN), battery PENN models, and reinforcement-learning-based thermal/energy control.
 
 The repository consolidates three internal prototypes into a cleaner open-source structure. It keeps source code, required maps/configuration files, compact validation assets, and selected default model artifacts. Large training datasets, generated logs, historical experiment outputs, and obsolete checkpoints are intentionally excluded from Git.
@@ -222,4 +224,3 @@ If this repository is used in academic or technical work, please cite it as:
 Xiaomi Corporation. Vehicle Power Control: Vehicle Thermal Management,
 Powertrain/Battery PENN Models, and RL Thermal Control. 2026.
 ```
-
