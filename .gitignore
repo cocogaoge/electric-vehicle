@@ -1,16 +1,30 @@
-**/.DS_Store
-**/__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
+# OS and editor files
+.DS_Store
+Thumbs.db
 .idea/
 .vscode/
-logs/
-slprj/
-*.slxc
-*.autosave
+*.swp
+*.swo
 
-# Generated training outputs and local experiments
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Python training outputs and local experiments
+python/**/outputs/
+python/**/runs/
 python/**/runs_td3/
+python/**/logs/
+python/**/tensorboard/
 python/**/results*/
 python/**/plot_results/
 python/**/NN_Result*/
@@ -21,8 +35,25 @@ python/**/Test_data/
 python/**/Test_data_best_perfomence/
 python/**/Train_data/*_win_*/
 
-# Large generated checkpoints; keep only curated default models in Git.
+# Locally generated model checkpoints
 *.pkl
 *.pth
 *.pt
 *.ckpt
+
+# MATLAB and Simulink generated files
+slprj/
+**/slprj/
+*.slxc
+*.autosave
+*.asv
+*.m~
+**/codegen/
+**/simulink_cache/
+**/simulink_codegen/
+*.mex*
+
+# Temporary files
+*.tmp
+*.temp
+*.log

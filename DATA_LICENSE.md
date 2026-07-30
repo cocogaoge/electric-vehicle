@@ -1,10 +1,12 @@
 # Data, Model, and Benchmark Artifact License
 
-Unless otherwise noted, data files, model weights, efficiency maps, COP tables, validation workbooks, and benchmark artifacts in this repository are:
+Unless otherwise noted, data files, model weights, efficiency maps, COP tables,
+validation workbooks, and benchmark artifacts in this repository are:
 
 Copyright (c) 2026 Xiaomi Corporation.
 
-They are released for non-commercial research use under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
+They are released for non-commercial research use under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
 
 https://creativecommons.org/licenses/by-nc/4.0/
 
@@ -12,14 +14,25 @@ https://creativecommons.org/licenses/by-nc/4.0/
 
 This data license applies to artifacts such as:
 
-- `*.csv`, `*.xlsx`, and `*.mat` files
-- `*.keras` model files
-- Validation workbooks and benchmark tables
-- Motor efficiency maps, COP tables, and driving-cycle files
+- files below `python/data/`, including public CSV datasets, quality reports,
+  COP workbooks, motor-efficiency maps, and the CLTC/WLTC drive cycle;
+- validation workbooks and compact reference data below
+  `matlab/vehicle_thermal_management/`;
+- `*.csv`, `*.xlsx`, and `*.mat` files unless another notice says otherwise;
+- future model weights only when the file or accompanying documentation states
+  that this license applies; and
+- benchmark tables and validation reports.
 
 ## Exclusions
 
-This data license does not relicense third-party content. In particular, MathWorks-origin or MathWorks-derived Simulink assets remain subject to their original license terms and applicable MathWorks product licenses. See `matlab/vehicle_thermal_management/NOTICE.md`.
+This data license does not relicense software source code or documentation,
+which are covered by the MIT License unless otherwise noted.
+
+This data license also does not relicense third-party content. In particular,
+MathWorks-origin or MathWorks-derived MATLAB/Simulink assets remain subject to
+their original license terms and applicable MathWorks product licenses. Use and
+redistribution of those assets require compliance with the applicable MathWorks
+terms. See `matlab/vehicle_thermal_management/NOTICE.md` and `python/NOTICE.md`.
 
 ## Attribution
 
@@ -29,3 +42,6 @@ When using the data or model artifacts, please attribute:
 Xiaomi Corporation. Vehicle Power Control data and model artifacts. 2026.
 Licensed under CC BY-NC 4.0.
 ```
+
+The Creative Commons license text, third-party terms, and module-level notices
+control over this summary.

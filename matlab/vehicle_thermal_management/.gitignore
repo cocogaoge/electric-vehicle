@@ -12,3 +12,5 @@ codegen/
 *.log
 *.tmp
 out.mat
+results/generated/
+inputs/vehicle_conditions.csv
