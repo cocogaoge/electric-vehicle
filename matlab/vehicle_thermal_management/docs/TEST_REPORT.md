@@ -1,56 +1,56 @@
-# 热管理模型验证报告
+# Thermal Management Model Validation Report
 
-测试日期：2026-07-30（Asia/Shanghai）
+Test date: 2026-07-30 (Asia/Shanghai)
 
-## 1. 测试环境
+## 1. Test Environment
 
-- Windows 11 专业版，Build 26200
+- Windows 11 Pro, Build 26200
 - MATLAB R2024b Update 6
 - Simulink R2024b
 - Simscape R2024b
 - Simscape Fluids R2024b
 
-## 2. 模型和多工况流程验证
+## 2. Model and Multi-Condition Workflow Validation
 
-| 检查 | 结果 | 说明 |
+| Check | Result | Description |
 | --- | --- | --- |
-| 8 个 MATLAB 文件 Code Analyzer | 通过 | 0 个问题 |
-| `scripts/verify_models.m` / `models/cooling.slx` | 通过 | `verify_models(1)` 可以启动和运行模型 |
-| `scripts/verify_models.m` / `models/heating.slx` | 通过 | `verify_models(1)` 可以启动和运行模型 |
-| `scripts/run_cooling.m` | 通过 | `run_cooling(10)` 输出包含 `Power_comp,Q_Chiller,Q_Evap,Q_OHX` |
-| `scripts/run_heating.m` | 通过 | `run_heating(10)` 输出包含 `Power_comp,Q_Chiller,Q_Evap` |
-| 两行 `scripts/run_vehicle_table.m` | 通过 | 生成点表和两张 `COP_candidate_*` |
+| Code Analyzer for 8 MATLAB files | Passed | 0 issues |
+| `scripts/verify_models.m` / `models/cooling.slx` | Passed | `verify_models(1)` starts and runs the model successfully |
+| `scripts/verify_models.m` / `models/heating.slx` | Passed | `verify_models(1)` starts and runs the model successfully |
+| `scripts/run_cooling.m` | Passed | `run_cooling(10)` output contains `Power_comp,Q_Chiller,Q_Evap,Q_OHX` |
+| `scripts/run_heating.m` | Passed | `run_heating(10)` output contains `Power_comp,Q_Chiller,Q_Evap` |
+| Two-row `scripts/run_vehicle_table.m` | Passed | Generated the point table and two `COP_candidate_*` workbooks |
 
-两行 10 s 流程检查结果：
+Two-row 10 s workflow check results:
 
-| 模式 | 环境温度 | 有效换热量 | 压缩机功率 | COP |
+| Mode | Ambient temperature | Useful heat flow | Compressor power | COP |
 | --- | ---: | ---: | ---: | ---: |
 | cooling | 55 °C | −7057.92 W | 2147.60 W | 3.28645 |
 | heating | −10 °C | 1087.33 W | 421.64 W | 2.57879 |
 
-这些数值只用于验证运行流程、符号和表格导出，不是稳态验收值。
+These values are used only to verify the execution workflow, sign conventions, and table export; they are not steady-state acceptance values.
 
-## 3. 最终 COP 表验证
+## 3. Final COP Workbook Validation
 
-| 文件 | 数据尺寸 | 结构检查 | 结果 |
+| File | Data dimensions | Structure check | Result |
 | --- | ---: | --- | --- |
-| `COP_agent_cooling.xlsx` | 7 × 16 | A1 为空，第一行是换热量，第一列是环境温度 | 通过 |
-| `COP_agent_heating.xlsx` | 6 × 21 | A1 为空，第一行是换热量，第一列是环境温度 | 通过 |
+| `COP_agent_cooling.xlsx` | 7 × 16 | A1 is empty; the first row is heat flow, and the first column is ambient temperature | Passed |
+| `COP_agent_heating.xlsx` | 6 × 21 | A1 is empty; the first row is heat flow, and the first column is ambient temperature | Passed |
 
-两张表均无隐藏行列、合并单元格、公式、空 COP 或错误值，坐标轴严格递增。
+Both workbooks contain no hidden rows or columns, merged cells, formulas, blank COP cells, or error values. Their axes are strictly increasing.
 
-热管理模型目录中的最终表为：
+The final workbooks in the thermal-management model directory are:
 
 - `matlab/vehicle_thermal_management/COP_agent_cooling.xlsx`
 - `matlab/vehicle_thermal_management/COP_agent_heating.xlsx`
 
-主项目交付副本为：
+The main-project delivery copies are:
 
 - `python/data/public_dataset_10k/COP_agent_cooling.xlsx`
 - `python/data/public_dataset_10k/COP_agent_heating.xlsx`
 
-主项目目录只是 Excel 文件的交付位置，不是热管理模型的运行依赖。两处对应文件的字节数和 SHA-256 一致。
+The main-project directory is only the Excel-file delivery location and is not a runtime dependency of the thermal-management models. Each corresponding file in the two locations has an identical byte size and SHA-256 hash.
 
-## 4. 结论
+## 4. Conclusion
 
-制冷模型、制热模型、单模型短时运行、多工况批处理和最终 COP 表均已通过当前验证。候选 COP 表仍需完成完整工况和稳态物理验证后，才能替换最终接口表。
+The cooling model, heating model, single-model short runs, multi-condition batch processing, and final COP workbooks have all passed the current validation. Candidate COP workbooks still require full operating-condition coverage and steady-state physical validation before they can replace the final interface workbooks.
